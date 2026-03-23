@@ -1,0 +1,213 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>AI Content Generator — Sayooj Sunil P C</title>
+  <link rel="stylesheet" href="style.css" />
+  <link rel="stylesheet" href="animations.css" />
+  <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;600;700;900&family=Share+Tech+Mono&family=Exo+2:wght@300;400;500;600&display=swap" rel="stylesheet" />
+</head>
+<body>
+
+ 
+  <div class="scanlines"></div>
+
+ 
+  <div class="grid-bg"></div>
+
+
+  <div class="orb-field">
+    <div class="orb o1"></div>
+    <div class="orb o2"></div>
+    <div class="orb o3"></div>
+  </div>
+
+ 
+  <div class="corner-tl"></div>
+  <div class="corner-tr"></div>
+  <div class="corner-bl"></div>
+  <div class="corner-br"></div>
+
+
+  <header>
+    <div class="header-inner">
+      <div class="logo">
+        <span class="logo-bracket">[</span>
+        <span class="logo-text">VV<span class="logo-dot">://</span>AI_GEN</span>
+        <span class="logo-bracket">]</span>
+        <span class="logo-status">
+          <span class="status-dot"></span>ONLINE
+        </span>
+      </div>
+      <nav class="header-nav">
+        <a href="../index.html" class="nav-back">
+          <span class="nav-arrow">◄</span> BACK_TO_PORTFOLIO
+        </a>
+      </nav>
+    </div>
+  </header>
+
+
+  <section class="hero">
+    <div class="hero-tag">//</div>
+    <h1 class="hero-title">
+      <span class="title-line">GENERATE</span>
+      <span class="title-line accent">BRILLIANT</span>
+      <span class="title-line">CONTENT</span>
+    </h1>
+    <p class="hero-sub">
+      SEO-optimised blog posts · social captions · ad copy · newsletters
+      <br/>
+      <span class="hero-sub-mono">— all generated in seconds —</span>
+    </p>
+    <div class="hero-stats">
+      <div class="stat"><span class="stat-num" id="genCount">0</span><span class="stat-label">GENERATED</span></div>
+      <div class="stat-divider">|</div>
+      <div class="stat"><span class="stat-num">7</span><span class="stat-label">FORMATS</span></div>
+      <div class="stat-divider">|</div>
+      <div class="stat"><span class="stat-num">6</span><span class="stat-label">TONES</span></div>
+    </div>
+  </section>
+
+  <main class="app-layout">
+
+    <aside class="panel">
+      <div class="panel-header">
+        <span class="panel-tag">CTRL_PANEL</span>
+        <div class="panel-dots"><span></span><span></span><span></span></div>
+      </div>
+
+
+      <div class="field-group">
+        <label class="field-label">
+          <span class="label-prefix">01</span> INPUT_TOPIC
+        </label>
+        <div class="input-wrap">
+          <input type="text" id="topicInput" class="cyber-input" placeholder="e.g. Benefits of AI in healthcare" autocomplete="off" />
+          <div class="input-line"></div>
+        </div>
+      </div>
+
+      <div class="field-group">
+        <label class="field-label">
+          <span class="label-prefix">02</span> CONTENT_TYPE
+        </label>
+        <div class="pill-grid" id="typePills">
+          <button class="cpill active" data-val="Blog Post">BLOG_POST</button>
+          <button class="cpill" data-val="Social Media Caption">SOCIAL</button>
+          <button class="cpill" data-val="Ad Copy">AD_COPY</button>
+          <button class="cpill" data-val="Email Newsletter">EMAIL</button>
+          <button class="cpill" data-val="LinkedIn Post">LINKEDIN</button>
+          <button class="cpill" data-val="Twitter Thread">TWITTER</button>
+          <button class="cpill" data-val="Product Description">PRODUCT</button>
+        </div>
+      </div>
+
+
+      <div class="field-group">
+        <label class="field-label">
+          <span class="label-prefix">03</span> TONE_MATRIX
+        </label>
+        <div class="pill-grid" id="tonePills">
+          <button class="tpill active" data-val="Professional">PROFESSIONAL</button>
+          <button class="tpill" data-val="Friendly & Conversational">FRIENDLY</button>
+          <button class="tpill" data-val="Witty & Humorous">WITTY</button>
+          <button class="tpill" data-val="Inspirational">INSPIRE</button>
+          <button class="tpill" data-val="Formal & Academic">FORMAL</button>
+          <button class="tpill" data-val="Bold & Persuasive">BOLD</button>
+        </div>
+      </div>
+
+      <div class="field-group">
+        <label class="field-label">
+          <span class="label-prefix">04</span> TARGET_AUDIENCE
+          <span class="label-opt">[optional]</span>
+        </label>
+        <div class="input-wrap">
+          <input type="text" id="audienceInput" class="cyber-input" placeholder="e.g. Tech professionals, Gen Z" autocomplete="off" />
+          <div class="input-line"></div>
+        </div>
+      </div>
+
+      <div class="field-group">
+        <label class="field-label">
+          <span class="label-prefix">05</span> OUTPUT_LENGTH
+          <span class="length-display" id="lengthDisplay">// MEDIUM</span>
+        </label>
+        <div class="slider-wrap">
+          <span class="slider-label">SHORT</span>
+          <input type="range" id="lengthSlider" class="cyber-range" min="1" max="3" value="2" step="1" />
+          <span class="slider-label">LONG</span>
+        </div>
+      </div>
+
+    
+      <div class="field-group">
+        <label class="field-label">
+          <span class="label-prefix">06</span> SEO_KEYWORDS
+          <span class="label-opt">[optional]</span>
+        </label>
+        <div class="kw-input-row">
+          <div class="input-wrap" style="flex:1">
+            <input type="text" id="kwInput" class="cyber-input" placeholder="Add keyword + press ENTER" autocomplete="off" />
+            <div class="input-line"></div>
+          </div>
+          <button class="kw-add-btn" id="addKwBtn">+</button>
+        </div>
+        <div class="kw-tags" id="kwList"></div>
+      </div>
+
+      <button class="generate-btn" id="generateBtn">
+        <div class="gen-btn-inner">
+          <span class="gen-spinner" id="genSpinner"></span>
+          <span class="gen-text" id="genText">▶ EXECUTE_GENERATE</span>
+        </div>
+        <div class="gen-btn-glow"></div>
+      </button>
+
+  
+      <div class="gen-progress" id="genProgress">
+        <div class="gen-progress-bar" id="genProgressBar"></div>
+        <span class="gen-progress-label" id="genProgressLabel">INITIALIZING...</span>
+      </div>
+    </aside>
+
+ 
+    <section class="terminal-area">
+
+      <div class="terminal-empty" id="emptyState">
+        <div class="empty-art">
+<pre class="ascii-art">
+  ╔══════════════════════╗
+  ║   AWAITING INPUT     ║
+  ║                      ║
+  ║   &gt; _                ║
+  ╚══════════════════════╝
+</pre>
+        </div>
+        <p class="empty-msg">Configure settings and hit <span class="em">EXECUTE_GENERATE</span><br/>to initialize content synthesis.</p>
+      </div>
+
+      <div class="results-stack" id="resultsStack"></div>
+
+      
+      <div class="history-panel" id="historyPanel" style="display:none">
+        <div class="history-header">
+          <span>// GENERATION_HISTORY</span>
+          <button class="clear-hist-btn" id="clearHistBtn">CLEAR</button>
+        </div>
+        <div class="history-list" id="historyList"></div>
+      </div>
+
+    </section>
+  </main>
+
+  <footer>
+    <span class="footer-mono">// BUILT_BY &lt;VYSHNAVI_VINOD&gt; ·  · 2026</span>
+  </footer>
+
+  <script src="app.js"></script>
+  <script src="animations.js"></script>
+</body>
+</html>
